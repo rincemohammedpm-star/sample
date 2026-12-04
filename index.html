@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">CC</span>
+        <div>
+            <h2>CampusConnect</h2>
+            <small>STUDENT PORTAL</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#registration">Registration</a>
+        <a href="#students">Students</a>
+    </nav>
+
+    <div class="admin">● Admin Portal</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome" id="dashboard">
+        <div>
+            <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+            <h1>Student Registration</h1>
+            <p>Manage student admissions and records in one place.</p>
+        </div>
+        <button class="btn secondary" id="exportBtn">↓ Export CSV</button>
+    </section>
+
+    <!-- Dashboard Statistics -->
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon purple">♙</div>
+            <div>
+                <p>Total Students</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <p>Active Students</p>
+                <h2 id="activeCount">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">◷</div>
+            <div>
+                <p>New This Month</p>
+                <h2 id="monthCount">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+
+    <section class="panel" id="registration">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">NEW RECORD</p>
+                <h2 id="formTitle">Register a Student</h2>
+            </div>
+            <span class="required-note">* Required fields</span>
+        </div>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+            <div class="form-grid">
+
+                <label>
+                    Full Name *
+                    <input type="text" id="fullName"
+                        placeholder="Enter full name"
+                        required minlength="2" maxlength="80">
+                </label>
+
+                <label>
+                    Email Address *
+                    <input type="email" id="email"
+                        placeholder="student@example.com" required>
+                </label>
+
+                <label>
+                    Phone Number *
+                    <input type="tel" id="phone"
+                        placeholder="Mobile number"
+                        pattern="[0-9+() -]{8,18}" required>
+                </label>
+
+                <label>
+                    Date of Birth *
+                    <input type="date" id="dob" required>
+                </label>
+
+                <label>
+                    Gender
+                    <select id="gender">
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Non-binary</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </label>
+
+                <label>
+                    Course *
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option>BCA</option>
+                        <option>BBA</option>
+                        <option>B.Com</option>
+                        <option>B.Sc</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Academic Year *
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option>2026-2027</option>
+                        <option>2027-2028</option>
+                        <option>2028-2029</option>
+                    </select>
+                </label>
+
+                <label>
+                    Address
+                    <textarea id="address"
+                        placeholder="Enter your address"
+                        rows="2"></textarea>
+                </label>
+
+            </div>
+
+            <div class="form-footer">
+                <button type="reset" class="btn secondary" id="clearBtn">
+                    Clear
+                </button>
+
+                <button type="submit" class="btn primary" id="submitBtn">
+                    + Register Student
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- Student Directory -->
+
+    <section class="panel" id="students">
+
+        <div class="students-heading">
+            <div>
+                <p class="eyebrow">STUDENT DIRECTORY</p>
+                <h2>
+                    Registered Students
+                    <span class="count-pill" id="listCount">0</span>
+                </h2>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="searchInput"
+                    placeholder="Search students...">
+
+                <select id="courseFilter">
+                    <option value="">All Courses</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STUDENT</th>
+                        <th>STUDENT ID</th>
+                        <th>COURSE</th>
+                        <th>ACADEMIC YEAR</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-bottom">
+            <span id="showingText">Showing 0 students</span>
+            <button class="text-btn" id="clearAllBtn">
+                Clear All Records
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        © <span id="currentYear"></span> CampusConnect.
+        Student Management Platform.
+    </footer>
+
+</main>
+
+<!-- Delete Confirmation -->
+
+<dialog id="deleteDialog">
+    <div class="dialog-content">
+        <h3>Delete Student?</h3>
+        <p>Are you sure you want to delete this student record?</p>
+
+        <div class="button-row">
+            <button class="btn secondary" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button class="btn danger" id="confirmDelete">
+                Delete
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
